@@ -1,0 +1,6 @@
+{
+  "name": "Student Registration Portal",
+  "description": "A modern, responsive frontend UI prototype for registering student academic details, prepared for future PHP and MySQL integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration Portal</title>
+    <meta
+      name="description"
+      content="A modern, responsive frontend UI prototype for registering student academic details, prepared for future PHP and MySQL integration."
+    />
+    <meta property="og:title" content="Student Registration Portal" />
+    <meta
+      property="og:description"
+      content="A modern, responsive frontend UI prototype for registering student academic details, prepared for future PHP and MySQL integration."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Professional Typography: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Separated Stylesheet -->
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#registration-card">Skip to registration form</a>
+
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="brand" aria-label="Student Portal Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </span>
+          <span class="brand-title">Student Portal</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <a href="#registration-card" class="nav-link">Registration</a>
+          <a href="#departments-overview" class="nav-link">Departments</a>
+          <a href="#submission-guidelines" class="nav-link">Guidelines</a>
+          <a href="#portal-footer" class="nav-link">Support</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="nav-cta" id="focus-form-btn">
+            Start Registration
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav-drawer" class="mobile-nav" aria-label="Mobile Navigation" hidden>
+        <a href="#registration-card" class="mobile-nav-link">Registration</a>
+        <a href="#departments-overview" class="mobile-nav-link">Departments</a>
+        <a href="#submission-guidelines" class="mobile-nav-link">Guidelines</a>
+        <a href="#portal-footer" class="mobile-nav-link">Support</a>
+      </nav>
+    </header>
+
+    <!-- Main Dashboard Workspace -->
+    <main id="top" class="main-container">
+      <!-- Page Welcome Header -->
+      <section class="hero-header" aria-labelledby="page-heading">
+        <p class="hero-kicker">Academic Intake Portal · Frontend Validation Preview</p>
+        <h1 id="page-heading" class="hero-title">Student Registration</h1>
+        <p class="hero-subtitle">
+          Register your academic details using the form below.
+        </p>
+      </section>
+
+      <!-- Centered Registration Card -->
+      <section
+        id="registration-card"
+        class="registration-card"
+        aria-labelledby="form-card-heading"
+      >
+        <div class="card-header">
+          <div class="card-header-text">
+            <h2 id="form-card-heading" class="card-title">Academic Enrollment Form</h2>
+            <p class="card-description">
+              Complete all required fields accurately. Input validation runs instantly in your browser.
+            </p>
+          </div>
+          <div class="card-meta" aria-label="Form requirements">
+            <span>5 Required Fields</span>
+            <span aria-hidden="true">·</span>
+            <span>PHP &amp; MySQL Ready</span>
+          </div>
+        </div>
+
+        <!-- Validation Summary / Success Notification Region -->
+        <div
+          id="form-notification"
+          class="notification"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <div class="notification-header">
+            <span class="notification-icon" id="notification-icon" aria-hidden="true"></span>
+            <div class="notification-body">
+              <h3 class="notification-title" id="notification-title"></h3>
+              <p class="notification-message" id="notification-message"></p>
+            </div>
+            <button
+              type="button"
+              class="notification-dismiss"
+              id="dismiss-notification-btn"
+              aria-label="Dismiss notification"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+          <dl class="preview-summary" id="preview-summary" hidden></dl>
+        </div>
+
+        <!--
+          Prepared for PHP Backend + MySQL Database Integration:
+          When connecting to a backend script, point `action` to your PHP handler (e.g., `register.php`)
+          and handle the POST variables: $_POST['Student_ID'], $_POST['Student_name'],
+          $_POST['Gmail_id'], $_POST['Phone_no'], $_POST['dept'].
+        -->
+        <form
+          id="registration-form"
+          class="registration-form"
+          action="register.php"
+          method="POST"
+          novalidate
+        >
+          <div class="form-grid">
+            <!-- 1. Student ID -->
+            <div class="form-field" data-field="Student_ID">
+              <label for="student-id" class="field-label">
+                Student ID <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <line x1="7" y1="9" x2="11" y2="9" />
+                    <line x1="7" y1="13" x2="17" y2="13" />
+                    <line x1="7" y1="17" x2="13" y2="17" />
+                  </svg>
+                </span>
+                <input
+                  type="number"
+                  id="student-id"
+                  name="Student_ID"
+                  class="field-input field-input-mono"
+                  placeholder="e.g., 20260142"
+                  min="1"
+                  step="1"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  required
+                  aria-describedby="student-id-hint student-id-error"
+                />
+              </div>
+              <p class="field-hint" id="student-id-hint">
+                Numeric university roll or registration number (4–12 digits).
+              </p>
+              <p class="field-error" id="student-id-error" role="alert" hidden></p>
+            </div>
+
+            <!-- 2. Student Name -->
+            <div class="form-field" data-field="Student_name">
+              <label for="student-name" class="field-label">
+                Student Name <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="student-name"
+                  name="Student_name"
+                  class="field-input"
+                  placeholder="e.g., Aarav Sharma"
+                  maxlength="80"
+                  autocomplete="name"
+                  required
+                  aria-describedby="student-name-hint student-name-error"
+                />
+              </div>
+              <p class="field-hint" id="student-name-hint">
+                Full legal name as recorded on academic transcripts.
+              </p>
+              <p class="field-error" id="student-name-error" role="alert" hidden></p>
+            </div>
+
+            <!-- 3. Gmail ID -->
+            <div class="form-field" data-field="Gmail_id">
+              <label for="gmail-id" class="field-label">
+                Gmail ID <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <input
+                  type="email"
+                  id="gmail-id"
+                  name="Gmail_id"
+                  class="field-input"
+                  placeholder="e.g., aarav.sharma@gmail.com"
+                  maxlength="120"
+                  autocomplete="email"
+                  required
+                  aria-describedby="gmail-id-hint gmail-id-error"
+                />
+              </div>
+              <p class="field-hint" id="gmail-id-hint">
+                Active email address for academic portal notifications.
+              </p>
+              <p class="field-error" id="gmail-id-error" role="alert" hidden></p>
+            </div>
+
+            <!-- 4. Phone Number -->
+            <div class="form-field" data-field="Phone_no">
+              <label for="phone-no" class="field-label">
+                Phone Number <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <input
+                  type="tel"
+                  id="phone-no"
+                  name="Phone_no"
+                  class="field-input field-input-mono"
+                  placeholder="e.g., 9876543210"
+                  maxlength="18"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  required
+                  aria-describedby="phone-no-hint phone-no-error"
+                />
+              </div>
+              <p class="field-hint" id="phone-no-hint">
+                10 to 13 digit contact number (country code optional).
+              </p>
+              <p class="field-error" id="phone-no-error" role="alert" hidden></p>
+            </div>
+
+            <!-- 5. Department -->
+            <div class="form-field form-field-full" data-field="dept">
+              <label for="dept" class="field-label">
+                Department <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrapper select-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18" />
+                    <path d="M5 21V7l8-4v18" />
+                    <path d="M19 21V11l-6-4" />
+                    <path d="M9 9v.01" />
+                    <path d="M9 12v.01" />
+                    <path d="M9 15v.01" />
+                    <path d="M9 18v.01" />
+                  </svg>
+                </span>
+                <select
+                  id="dept"
+                  name="dept"
+                  class="field-input field-select"
+                  required
+                  aria-describedby="dept-hint dept-error"
+                >
+                  <option value="" disabled selected>Select your engineering department</option>
+                  <option value="CSE">Computer Science (CSE)</option>
+                  <option value="IT">Information Technology (IT)</option>
+                  <option value="ECE">Electronics (ECE)</option>
+                  <option value="EEE">Electrical Engineering (EEE)</option>
+                  <option value="MECH">Mechanical Engineering (MECH)</option>
+                  <option value="CIVIL">Civil Engineering (CIVIL)</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </span>
+              </div>
+              <p class="field-hint" id="dept-hint">
+                Choose the academic department for your program enrollment.
+              </p>
+              <p class="field-error" id="dept-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <!-- Form Action Bar -->
+          <div class="form-actions">
+            <p class="prototype-note">
+              Frontend UI prototype only — submitted details are validated locally and not permanently stored.
+            </p>
+            <div class="action-buttons">
+              <button type="reset" class="btn btn-secondary" id="reset-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                <span>Reset Form</span>
+              </button>
+              <button type="submit" class="btn btn-primary" id="submit-btn">
+                <span>Register Now</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Academic Reference Sections (Whitespace-separated, clean architectural rhythm) -->
+      <section
+        id="departments-overview"
+        class="info-section"
+        aria-labelledby="departments-heading"
+      >
+        <div class="section-header">
+          <h2 id="departments-heading" class="section-title">Supported Academic Departments</h2>
+          <p class="section-subtitle">
+            Click any department below to pre-select it in the registration form above.
+          </p>
+        </div>
+
+        <div class="department-grid">
+          <button type="button" class="dept-item" data-select-dept="CSE">
+            <span class="dept-code">CSE</span>
+            <span class="dept-name">Computer Science</span>
+          </button>
+          <button type="button" class="dept-item" data-select-dept="IT">
+            <span class="dept-code">IT</span>
+            <span class="dept-name">Information Technology</span>
+          </button>
+          <button type="button" class="dept-item" data-select-dept="ECE">
+            <span class="dept-code">ECE</span>
+            <span class="dept-name">Electronics</span>
+          </button>
+          <button type="button" class="dept-item" data-select-dept="EEE">
+            <span class="dept-code">EEE</span>
+            <span class="dept-name">Electrical Engineering</span>
+          </button>
+          <button type="button" class="dept-item" data-select-dept="MECH">
+            <span class="dept-code">MECH</span>
+            <span class="dept-name">Mechanical Engineering</span>
+          </button>
+          <button type="button" class="dept-item" data-select-dept="CIVIL">
+            <span class="dept-code">CIVIL</span>
+            <span class="dept-name">Civil Engineering</span>
+          </button>
+        </div>
+      </section>
+
+      <section
+        id="submission-guidelines"
+        class="info-section guidelines-section"
+        aria-labelledby="guidelines-heading"
+      >
+        <div class="section-header">
+          <h2 id="guidelines-heading" class="section-title">Submission &amp; Integration Notes</h2>
+          <p class="section-subtitle">
+            Validation standards enforced before data is handed off to a backend server.
+          </p>
+        </div>
+
+        <div class="guidelines-grid">
+          <article class="guideline-item">
+            <h3 class="guideline-title">01. Field Format Verification</h3>
+            <p class="guideline-text">
+              Every required field checks for empty values, numeric Student ID bounds, standard email formatting, and 10–13 digit phone numbers prior to submission.
+            </p>
+          </article>
+          <article class="guideline-item">
+            <h3 class="guideline-title">02. Ready for PHP &amp; MySQL</h3>
+            <p class="guideline-text">
+              Form controls use structured POST keys (<code>Student_ID</code>, <code>Student_name</code>, <code>Gmail_id</code>, <code>Phone_no</code>, <code>dept</code>) aligned with standard relational table columns.
+            </p>
+          </article>
+          <article class="guideline-item">
+            <h3 class="guideline-title">03. Prototype Data Notice</h3>
+            <p class="guideline-text">
+              No backend database is currently connected. Submitting validates your inputs locally and displays a confirmation summary without storing records permanently.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="portal-footer" class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-copy">
+          &copy; <span id="current-year">2026</span> Student Registration Portal. All rights reserved.
+        </p>
+        <p class="footer-meta">
+          Student Portal · Frontend Registration UI Prototype
+        </p>
+      </div>
+    </footer>
+
+    <!-- Separated JavaScript -->
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
